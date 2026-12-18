@@ -1,12 +1,49 @@
 import math
 
+def add(num1, num2):
+    return num1 + num2
+
+def subtract(num1, num2):
+    return num1 - num2
+
+def multiply(num1, num2):
+    return num1 * num2
+
+def divide(num1, num2):
+    if num2 == 0:
+        return None
+    else:
+        return num1 / num2
+
+def power(num1, num2):
+    return num1**num2
+
+def modulus(num1, num2):
+    if num2 == 0:
+        return None
+    else:
+        return num1 % num2
+
+def floor(num1, num2):
+    if num2 == 0:
+        return None
+    else:
+        return num1 // num2
+
+def percent(num1, num2):
+    return num1 * num2 / 100
+
 while True:
-    operation = input("Enter an operation(- + * / S(for square root) E(for exponentiation) M(for modulus) F(for floor division)):")
-    operation = operation.lower()
+    operation = input(
+        "Enter an operation(- + * / S(for square root) E(for exponentiation) M(for modulus) F(for floor division) P(for percentage)):").lower()
+    valid_operations = ("+", "-", "*", "/", "s", "square root", "e", "exponentiation", "m", "modulus", "f", "floor division", "p", "percentage")
+    if operation not in valid_operations:
+        print("Invalid Operation")
+        continue
 
     if operation in ("s", "square root"):
         try:
-         sqrtnum = float(input("Enter the number"))
+            sqrtnum = float(input("Enter the number"))
         except ValueError:
             print("Invalid number")
             continue
@@ -18,59 +55,62 @@ while True:
             print(ans)
 
     else:
-     try:   
-        num1 = float(input("Enter the first number:"))
-     except ValueError:
-      print("Invalid number")
-      continue
+        try:
+            num1 = float(input("Enter the first number:"))
+        except ValueError:
+            print("Invalid number")
+            continue
 
-     try:  
-        num2 = float(input("Enter the second number:"))
-     except ValueError:
-      print("Invalid number")
-      continue
+        try:
+            num2 = float(input("Enter the second number:"))
+        except ValueError:
+            print("Invalid number")
+            continue
 
-     if operation == "-":
-            ans = num1 - num2
+        if operation == "-":
+            ans = subtract(num1, num2)
             print(ans)
 
-     elif operation == "+":
-            ans = num1 + num2
+        elif operation == "+":
+            ans = add(num1, num2)
             print(ans)
 
-     elif operation == "*":
-            ans = num1 * num2
+        elif operation == "*":
+            ans = multiply(num1, num2)
             print(ans)
 
-     elif operation == "/":
-            if num2 == 0:
+        elif operation == "/":
+            ans = divide(num1, num2)
+            if ans is None:
                 print("Cannot divide by 0")
             else:
-                ans = num1 / num2
                 print(ans)
 
-     elif operation in ("e", "exponentiation"):
-            ans = num1 ** num2
+        elif operation in ("e", "exponentiation"):
+            ans = power(num1, num2)
             print(ans)
 
-     elif operation in ("m", "modulus"):
-            if num2 == 0:
+        elif operation in ("m", "modulus"):
+            ans = modulus(num1, num2)
+            if ans is None:
                 print("Cannot divide by 0")
             else:
-                ans = num1 % num2
                 print(ans)
 
-     elif operation in ("f", "floor division"):
-            if num2 == 0:
+        elif operation in ("f", "floor division"):
+            ans = floor(num1, num2)
+            if ans is None:
                 print("Cannot divide by 0")
             else:
-                ans = num1 // num2
                 print(ans)
+        elif operation in ("p", "percentage"):
+            ans = percent(num1, num2)
+            print(ans)
 
-     else:
+        else:
             print("Invalid Operation")
 
     again = input("Calculate again? (yes/no):").lower()
     if again != "yes":
         print("Calculator closed")
-        break 
+        break
